@@ -1,0 +1,7 @@
+# Archivos del repositorio que no se publican en la web
+.git
+.assetsignore
+.nojekyll
+.wrangler
+node_modules
+wrangler.jsonc

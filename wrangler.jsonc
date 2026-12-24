@@ -1,0 +1,11 @@
+{
+  // Configuración de Cloudflare Workers: publica esta carpeta como sitio estático.
+  "name": "goodvibes",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  }
+}
