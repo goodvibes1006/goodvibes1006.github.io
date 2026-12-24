@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good Vibes | Artesanías en Junín, Mendoza</title>
+  <meta name="description" content="Catálogo de artesanías Good Vibes: colgantes, cajas, porta sahumerios, deco hogar, Navidad y más. Armá tu pedido y envialo por WhatsApp.">
+  <meta name="theme-color" content="#FDF3E8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Good Vibes | Artesanías">
+  <meta property="og:description" content="Mirá el catálogo y armá tu pedido por WhatsApp.">
+  <meta property="og:url" content="https://goodvibes1006.github.io/">
+  <meta property="og:image" content="https://goodvibes1006.github.io/assets/compartir.jpg">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://docs.google.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Nunito:wght@400;700;800&amp;display=swap">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Iconos -->
+  <svg class="oculto" aria-hidden="true" focusable="false">
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4M8 11h6M11 8v6"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="encabezado">
+    <h1><img src="assets/logo-good-vibes-naranja.webp" alt="Good Vibes" width="900" height="189"></h1>
+  </header>
+
+  <div class="barra" id="barra">
+    <div class="barra-dentro">
+      <div class="buscador" role="search">
+        <svg class="icono" aria-hidden="true"><use href="#i-buscar"/></svg>
+        <input type="search" id="buscar" aria-label="Buscar productos por nombre" placeholder="Buscar: colgante, caja, ángel…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filtros-zona">
+        <button type="button" class="flecha" id="filtros-izq" aria-label="Ver categorías anteriores" hidden><svg class="icono" aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
+        <button type="button" class="flecha" id="filtros-der" aria-label="Ver más categorías" hidden><svg class="icono" aria-hidden="true"><use href="#i-der"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <main id="catalogo">
+    <h2 class="solo-lector">Productos</h2>
+    <p class="contador" id="contador" role="status">Cargando catálogo…</p>
+    <div class="grilla" id="grilla"></div>
+    <div class="aviso" id="aviso" hidden>
+      <p id="aviso-texto"></p>
+      <button type="button" class="boton" id="aviso-boton"></button>
+    </div>
+    <noscript><p class="aviso">Para ver el catálogo necesitás activar JavaScript. También podés escribirnos por WhatsApp al +54 9 263 458-9323.</p></noscript>
+  </main>
+
+  <footer class="pie">
+    <section class="como" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">¿Cómo comprar?</h2>
+      <p>Tocá “Agregar” en los productos que te gusten, abrí tu pedido y envialo por WhatsApp. Jazmín te confirma stock y entrega.</p>
+      <dl>
+        <div><dt>Retiro</dt><dd>Retiro en Junín, Mendoza (coordinamos por WhatsApp).</dd></div>
+        <div><dt>Formas de pago</dt><dd>Efectivo o Mercado Pago. Los datos de Mercado Pago te los pasamos por WhatsApp al confirmar el pedido.</dd></div>
+        <div><dt>WhatsApp</dt><dd><a id="wa-contacto" href="https://wa.me/542634589323" target="_blank" rel="noopener">+54 9 263 458-9323</a> (Jazmín Heredia)</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/__good.vibess__" target="_blank" rel="noopener">@__good.vibess__</a></dd></div>
+      </dl>
+    </section>
+    <p class="lema">DECORA · REGALA · COMPARTE</p>
+  </footer>
+
+  <button type="button" class="flotante" id="flotante" aria-haspopup="dialog" hidden>
+    <span class="flotante-cant" id="flotante-cant"></span>
+    <span class="flotante-texto"><small>Total</small><strong id="flotante-total"></strong></span>
+  </button>
+
+  <!-- Tu pedido -->
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-dentro">
+      <div class="pedido-cabeza">
+        <h2 id="pedido-titulo">Tu pedido</h2>
+        <button type="button" class="redondo" id="pedido-cerrar" aria-label="Cerrar tu pedido"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+      </div>
+      <ul class="lineas" id="lineas"></ul>
+      <p class="pedido-vacio" id="pedido-vacio" hidden>Tu pedido está vacío.</p>
+      <div class="pedido-pie" id="pedido-pie">
+        <p class="pedido-total" role="status"><span>Total</span> <strong id="pedido-total"></strong></p>
+        <a class="boton-wa" id="enviar" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <p class="chico">Se abre WhatsApp con tu pedido ya escrito. Jazmín te confirma stock y entrega.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Foto grande -->
+  <dialog class="visor" id="visor" aria-labelledby="visor-nombre">
+    <div class="visor-dentro">
+      <div class="escena" id="escena"><img id="visor-foto" alt="" draggable="false"></div>
+      <button type="button" class="redondo visor-cerrar" id="visor-cerrar" aria-label="Cerrar foto"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+      <button type="button" class="redondo visor-ant" id="visor-ant" aria-label="Foto anterior"><svg class="icono" aria-hidden="true"><use href="#i-izq"/></svg></button>
+      <button type="button" class="redondo visor-sig" id="visor-sig" aria-label="Foto siguiente"><svg class="icono" aria-hidden="true"><use href="#i-der"/></svg></button>
+      <div class="visor-info">
+        <p class="visor-num" id="visor-num" role="status"></p>
+        <h2 id="visor-nombre"></h2>
+        <div class="visor-fila">
+          <div><p class="precio" id="visor-precio"></p><p class="nota" id="visor-nota"></p></div>
+          <div class="accion" id="visor-accion"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
